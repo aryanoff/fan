@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d16" />
+  <meta name="description" content="A cinematic interactive 3D ceiling fan experience." />
+  <title>AER — The Art of Air</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="page-noise" aria-hidden="true"></div>
+  <div class="ambient ambient--one" aria-hidden="true"></div>
+  <div class="ambient ambient--two" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="AER home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-name">AER<span class="brand-period">.</span></span>
+      </a>
+      <div class="topbar-center"><span class="live-dot"></span> INTERACTIVE PRODUCT STUDY <span class="topbar-divider">/</span> No. 01</div>
+      <a class="topbar-link" href="#controls">EXPLORE THE FAN <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="intro-row" aria-labelledby="main-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> ENGINEERED TO FEEL DIFFERENT</p>
+          <h1 id="main-title">The art<br />of <em>air.</em></h1>
+        </div>
+        <div class="intro-note">
+          <p>A quieter kind of statement.<br />Explore every detail, change the atmosphere<br class="desktop-break" /> and feel the motion.</p>
+          <span class="note-index">AER / 2026</span>
+        </div>
+      </section>
+
+      <section class="experience-grid" aria-label="Interactive ceiling fan product experience">
+        <div class="stage-column">
+          <div class="stage-topline">
+            <div><span class="tiny-label">01 — PRODUCT VIEW</span><span class="stage-subtitle">AER / Halo Series</span></div>
+            <div class="view-pill"><span class="view-pill-dot"></span> LIVE 3D VIEW</div>
+          </div>
+
+          <div class="fan-stage" id="fan-stage">
+            <div class="stage-grid" aria-hidden="true"></div>
+            <div class="stage-glow" aria-hidden="true"></div>
+            <div class="stage-orbit stage-orbit--outer" aria-hidden="true"></div>
+            <div class="stage-orbit stage-orbit--inner" aria-hidden="true"></div>
+            <div class="stage-caption stage-caption--left"><span class="caption-dash"></span><span>BRUSHED METAL<br />PRECISION FINISH</span></div>
+            <div class="stage-caption stage-caption--right"><span class="caption-dash"></span><span>3-BLADE<br />AEROFOIL DESIGN</span></div>
+            <div id="fan-canvas" class="fan-canvas" aria-label="Interactive 3D ceiling fan. Drag to orbit the camera and use controls to change speed and finish."></div>
+            <div class="canvas-loader" id="canvas-loader"><span class="loader-ring"></span><span>BUILDING THE EXPERIENCE</span></div>
+            <div class="stage-bottomline">
+              <span><span class="keyboard-key">DRAG</span> TO ORBIT</span>
+              <span class="stage-coordinates">24° 51' N &nbsp; / &nbsp; 80° 56' E</span>
+              <span><span class="keyboard-key">SCROLL</span> TO ZOOM</span>
+            </div>
+            <div class="rpm-float" aria-live="polite"><span class="rpm-label">MOTOR SPEED</span><strong id="rpm-readout">190</strong><small>RPM</small></div>
+          </div>
+
+          <div class="spec-strip">
+            <div class="spec-item"><span class="spec-symbol">◉</span><div><strong>BLDC MOTOR</strong><small>ENERGY EFFICIENT</small></div></div>
+            <div class="spec-item"><span class="spec-symbol">⌁</span><div><strong>ULTRA QUIET</strong><small>LOW-NOISE DRIVE</small></div></div>
+            <div class="spec-item"><span class="spec-symbol">✳</span><div><strong>AEROFOIL BLADES</strong><small>PRECISION BALANCED</small></div></div>
+          </div>
+        </div>
+
+        <aside class="control-panel" id="controls" aria-label="Fan controls">
+          <div class="panel-heading">
+            <div><p class="eyebrow panel-eyebrow">CONTROL ROOM / 01</p><h2>Make it yours<span>.</span></h2></div>
+            <span class="panel-status" id="panel-status"><i></i> ONLINE</span>
+          </div>
+
+          <div class="power-card">
+            <div class="power-copy"><span class="control-label">MAIN POWER</span><strong id="power-state">Running</strong></div>
+            <button class="power-button is-on" id="power-toggle" type="button" aria-pressed="true" aria-label="Turn fan off"><span class="power-icon">⏻</span><span class="power-track"><span></span></span></button>
+          </div>
+
+          <div class="control-section speed-section">
+            <div class="section-heading"><label class="control-label" for="speed-range">WIND INTENSITY</label><span class="section-value" id="speed-value">03 <small>/ 05</small></span></div>
+            <div class="speed-dial-wrap">
+              <div class="speed-dial" aria-hidden="true"><span class="dial-center"></span><span class="dial-needle" id="dial-needle"></span></div>
+              <div class="speed-meta"><strong id="speed-word">BREEZE</strong><span>Adjust the airflow</span></div>
+            </div>
+            <input id="speed-range" class="speed-range" type="range" min="0" max="5" step="1" value="3" aria-label="Fan speed from zero to five" />
+            <div class="range-labels"><span>OFF</span><span>LOW</span><span>MAX</span></div>
+            <div class="speed-presets" role="group" aria-label="Speed presets">
+              <button type="button" data-speed="1">1</button>
+              <button type="button" data-speed="2">2</button>
+              <button type="button" data-speed="3" class="is-active" aria-pressed="true">3</button>
+              <button type="button" data-speed="4">4</button>
+              <button type="button" data-speed="5">5</button>
+            </div>
+          </div>
+
+          <div class="control-section options-section">
+            <div class="section-heading"><span class="control-label">ROTATION MODE</span><span class="micro-tag">BIDIRECTIONAL</span></div>
+            <div class="mode-switch" role="group" aria-label="Rotation direction">
+              <button type="button" class="mode-button is-selected" data-mode="summer" aria-pressed="true"><span class="mode-icon">↻</span><span><strong>SUMMER</strong><small>Counter-clockwise</small></span></button>
+              <button type="button" class="mode-button" data-mode="winter" aria-pressed="false"><span class="mode-icon">↺</span><span><strong>WINTER</strong><small>Clockwise</small></span></button>
+            </div>
+          </div>
+
+          <div class="control-section light-section">
+            <div class="light-copy"><div><span class="control-label">AMBIENT LIGHT</span><small>Integrated soft glow</small></div><button class="mini-toggle" id="light-toggle" type="button" aria-pressed="true" aria-label="Turn ambient light off"><span></span></button></div>
+            <div class="temperature-row"><span>WARM</span><input type="range" min="0" max="100" value="45" id="temperature-range" aria-label="Light color temperature" /><span>COOL</span></div>
+          </div>
+
+          <div class="control-section finish-section">
+            <div class="section-heading"><span class="control-label">SELECT YOUR FINISH</span><span class="finish-name" id="finish-name">TITANIUM</span></div>
+            <div class="finish-options" role="group" aria-label="Fan finish">
+              <button type="button" class="finish-swatch is-selected" data-finish="titanium" aria-label="Titanium finish" aria-pressed="true"><span class="swatch swatch--titanium"></span></button>
+              <button type="button" class="finish-swatch" data-finish="midnight" aria-label="Midnight black finish" aria-pressed="false"><span class="swatch swatch--midnight"></span></button>
+              <button type="button" class="finish-swatch" data-finish="champagne" aria-label="Champagne finish" aria-pressed="false"><span class="swatch swatch--champagne"></span></button>
+              <button type="button" class="finish-swatch" data-finish="pearl" aria-label="Pearl finish" aria-pressed="false"><span class="swatch swatch--pearl"></span></button>
+            </div>
+          </div>
+
+          <div class="panel-footer"><span class="footer-status"><i></i> SYSTEMS NOMINAL</span><button id="reset-view" class="reset-button" type="button"><span>↺</span> RESET VIEW</button></div>
+        </aside>
+      </section>
+
+      <section class="closing-row">
+        <div class="closing-mark">A<span>—</span>01</div>
+        <p>Thoughtful engineering.<br /><em>Beautifully in motion.</em></p>
+        <span class="closing-note">MOVE THROUGH AIR<br />WITH INTENTION.</span>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>© 2026 AER STUDIO — CONCEPT EXPERIENCE</span><span>DESIGNED FOR THE FEEL OF IT <b>✳</b></span></footer>
+  </div>
+  <noscript><div class="no-js">This interactive 3D experience needs JavaScript enabled.</div></noscript>
+</body>
+</html>
